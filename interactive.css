@@ -1,0 +1,432 @@
+:root {
+  /* 颜色定义 - 金融科技风格 */
+  --primary-color: #0A2540; /* 深蓝主色调 */
+  --primary-light: #1E3A5F; /* 浅蓝主色调变体 */
+  --primary-text: #ffffff; /* 主色背景上的文本色 */
+  --secondary-color: #1F1F1F; /* 深灰次色调 */
+  --accent-success: #2ECC71; /* 成功/收益绿色 */
+  --accent-danger: #E74C3C; /* 风险/亏损红色 */
+  --accent-warning: #F39C12; /* 警告/中等风险黄色 */
+  --text-color: #111827; /* 浅色背景上的文本色 */
+  --border-color: #4B5563; /* 边框色 */
+  --background-color: #F9FAFB; /* 浅色背景 */
+  --param-bg: #ffffff; /* 参数区背景色 */
+  --param-text: #111827; /* 参数区文本色 */
+}
+
+.param-group {
+    margin-bottom: 1rem;
+}
+
+.param-group-header {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.param-group {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #ffffff;
+    color: #111827;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 参数组间距优化 */
+#technical-indicators, #risk-control, #okx-params {
+    margin-bottom: 1.5rem !important;
+}
+
+/* 按钮组布局优化 */
+.flex.flex-col.sm\:flex-row.space-y-3.sm\:space-y-0.sm\:space-x-3 {
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .param-group {
+        padding: 0.75rem;
+    }
+
+    .param-group-header {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+.collapse-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.param-group-content {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    max-height: 1000px;
+}
+
+.param-group-content.hidden {
+    max-height: 0;
+}
+
+/* 统一输入控件样式 */
+.custom-slider {
+    height: 0.5rem;
+    background: #e5e7eb;
+    border-radius: 0.25rem;
+    appearance: none;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: #60a5fa;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    background: #3b82f6;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background-color: var(--secondary-color);
+    color: var(--primary-text);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+/* 固定按钮容器样式 */
+#fixed-generate-container {
+    background-color: var(--primary-color);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮样式优化 - 增大尺寸 */
+.btn-primary, .btn-secondary, .btn-tertiary {
+    height: 44px !important;
+    min-width: 120px;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 移动端友好的表单控件样式 */
+select {
+    height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    background-color: var(--secondary-color);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+}
+
+input[type="number"] {
+    height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background-color: var(--secondary-color);
+    color: var(--primary-text);
+}
+
+/* 优化滑块样式 */
+.custom-slider {
+    height: 0.75rem;
+}
+
+/* 结果卡片样式优化 */
+.result-card {
+    background-color: var(--primary-light);
+    color: var(--primary-text);
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* 数据色彩语义化样式 */
+.profit {
+    color: var(--accent-success);
+    font-weight: 600;
+}
+
+.loss {
+    color: var(--accent-danger);
+    font-weight: 600;
+}
+
+/* 风险等级信号灯样式 */
+.risk-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.risk-low {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--accent-success);
+}
+
+.risk-medium {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--accent-warning);
+}
+
+.risk-high {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--accent-danger);
+}
+
+.result-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.result-card-header {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.result-card-content {
+    padding: 1rem;
+}
+
+/* 按钮样式调整 */
+.btn-primary {
+    background-color: var(--accent-success);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.375rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #27AE60;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #374151;
+}
+
+
+.custom-slider::-webkit-slider-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* 移动端按钮和控件优化 */
+@media (max-width: 768px) {
+    .btn-primary, .btn-secondary, .btn-tertiary {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    select, input[type="number"] {
+        width: 100%;
+    }
+
+    .decrease-btn, .increase-btn {
+        height: 44px;
+        width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+/* 响应式布局 - 移动端适配 */
+@media (max-width: 768px) {
+    /* 确保所有卡片式模块垂直堆叠 */
+    .grid-cols-1,
+    .grid-cols-3,
+    .md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* 调整参数组布局 */
+    .param-group-content .grid-cols-1.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+        gap: 6px;
+    }
+
+    /* 调整按钮组布局 */
+    .flex.flex-col.sm\:flex-row {
+        flex-direction: column !important;
+    }
+
+    .flex.flex-col.sm\:flex-row .space-y-3.sm\:space-y-0.sm\:space-x-3 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* 调整广告横幅布局 */
+    .p-4.bg-secondary-bg.flex.flex-col.md\:flex-row {
+        flex-direction: column !important;
+    }
+
+    /* 调整新闻和市场走势图区域 */
+    #market-chart, #news {
+        margin-bottom: 15px;
+    }
+}
+
+/* 优化移动设备上的输入控件 */
+@media (max-width: 768px) {
+    input[type="number"],
+    input[type="range"],
+    select {
+        width: 100%;
+    }
+
+    .decrease-btn, .increase-btn {
+        padding: 8px 12px;
+    }
+}
+
+/* 导航栏样式优化 */
+#menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* 语言切换按钮样式 */
+.active-language {
+    font-weight: 600;
+}
+
+#lang-zh, #lang-en {
+    cursor: pointer;
+}
+
+#mobile-lang-zh, #mobile-lang-en {
+    cursor: pointer;
+}
+
+#mobile-menu {
+    transition: all 0.3s ease;
+}
+
+#mobile-menu a {
+    padding: 8px 0;
+    color: var(--primary-text);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* 图表预览样式 */
+.chart-container {
+    position: relative;
+}
+
+.chart-preview {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 策略卡片样式 */
+.strategy-card {
+    transition: all 0.3s ease;
+    background-color: var(--primary-light);
+    color: var(--primary-text);
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.strategy-card-header {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.strategy-card-content {
+    transition: all 0.3s ease-in-out;
+    padding: 1rem;
+}
+
+/* 广告横幅样式优化 */
+.dark-card.overflow-hidden {
+    margin-top: 10px;
+    border-radius: 0.5rem;
+    background-color: var(--primary-light);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+}
+
+/* 参数组图标样式 */
+.param-group-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 增加卡片阴影和边框区分 */
+.dark-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    background-color: var(--primary-light);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+}
+
+.dark-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多语言测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .lang-switcher {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 8px 16px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .test-content {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switcher">
+        <button id="lang-zh">中文</button>
+        <button id="lang-en">English</button>
+    </div>
+
+    <div class="test-content">
+        <h1 data-i18n="title">多语言测试</h1>
+        <p data-i18n="welcome">欢迎使用我们的网站</p>
+        <p data-i18n="description">这是一个简单的多语言测试页面</p>
+        <button data-i18n="button.generate">生成策略</button>
+    </div>
+
+    <script type="module">
+        // 导入语言加载器
+        import langLoader from './lang-loader.js';
+
+        // 初始化语言切换按钮事件
+        document.getElementById('lang-zh').addEventListener('click', () => {
+            langLoader.switchLanguage('zh');
+        });
+
+        document.getElementById('lang-en').addEventListener('click', () => {
+            langLoader.switchLanguage('en');
+        });
+
+        // 加载初始语言
+        langLoader.loadLanguages().then(() => {
+            // 设置初始语言为中文
+            langLoader.switchLanguage('zh');
+        });
+
+        // 添加语言切换时的回调
+        langLoader.onLanguageChange((currentLang, translations) => {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = langLoader.t(key);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多语言测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .language-switcher {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .btn {
+            padding: 8px 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        .test-content {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h1, h2, p {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switcher">
+        <button id="lang-zh" class="btn bg-accent-green">中文</button>
+        <button id="lang-en" class="btn bg-gray-700">English</button>
+    </div>
+
+    <div class="test-content">
+        <h1 data-i18n="title"></h1>
+        <h2 data-i18n="strategy-generator"></h2>
+        <p data-i18n="platform"></p>
+        <p data-i18n="currency"></p>
+        <p data-i18n="timeframe"></p>
+        <p data-i18n="investment"></p>
+        <button data-i18n="generate" class="btn"></button>
+    </div>
+
+    <script type="module">
+        // 导入语言加载器
+        import langLoader from './lang-loader.js';
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            // 加载语言文件
+            await langLoader.loadLanguages();
+
+            // 初始化语言切换器
+            const langZh = document.getElementById('lang-zh');
+            const langEn = document.getElementById('lang-en');
+
+            if (langZh) {
+                langZh.addEventListener('click', () => {
+                    langLoader.switchLanguage('zh');
+                    updateLanguageButtonStates('zh');
+                });
+            }
+
+            if (langEn) {
+                langEn.addEventListener('click', () => {
+                    langLoader.switchLanguage('en');
+                    updateLanguageButtonStates('en');
+                });
+            }
+
+            // 更新语言按钮状态
+            function updateLanguageButtonStates(lang) {
+                if (langZh && langEn) {
+                    if (lang === 'zh') {
+                        langZh.classList.add('bg-accent-green');
+                        langZh.classList.remove('bg-gray-700');
+                        langEn.classList.add('bg-gray-700');
+                        langEn.classList.remove('bg-accent-green');
+                    } else {
+                        langEn.classList.add('bg-accent-green');
+                        langEn.classList.remove('bg-gray-700');
+                        langZh.classList.add('bg-gray-700');
+                        langZh.classList.remove('bg-accent-green');
+                    }
+                }
+            }
+
+            // 初始化语言按钮状态
+            updateLanguageButtonStates(langLoader.getCurrentLang());
+        });
+    </script>
+</body>
+</html>
